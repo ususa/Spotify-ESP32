@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-OUTPUT = Path(__file__).parent / "media"
+OUTPUT = Path(__file__).parent / "simulacion"
 WIDTH, HEIGHT = 320, 480
 WHITE, GRAY, DIM = (240, 241, 245), (167, 174, 191), (126, 135, 154)
 ALBUMS = (

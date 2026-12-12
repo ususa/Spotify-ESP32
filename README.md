@@ -26,15 +26,15 @@ El fondo tiene olas animadas. La portada determina el color del fondo, los boton
 
 | Música | Letra | Artista |
 | :---: | :---: | :---: |
-| <img src="./docs/media/musica.png" alt="Vista previa de Música con portada, progreso y controles táctiles" width="255"> | <img src="./docs/media/letra.png" alt="Vista previa de Letra con el verso actual resaltado" width="255"> | <img src="./docs/media/artista.png" alt="Vista previa de Artista con géneros y biografía" width="255"> |
+| <img src="./docs/media/musica.png" alt="Captura de Música en la segunda ESP32 con portada, progreso y controles táctiles" width="255"> | <img src="./docs/media/letra.png" alt="Captura de Letra en la segunda ESP32 con el verso actual resaltado" width="255"> | <img src="./docs/media/artista.png" alt="Captura de Artista en la segunda ESP32 con géneros y biografía" width="255"> |
 
-*Vistas previas generadas a 320 × 480 a partir de la distribución del firmware. Las portadas, los artistas y la letra de la demostración son ficticios.*
+*Capturas a 320 × 480 tomadas del búfer gráfico que la segunda ESP32 dibuja y envía a la pantalla. Las portadas, los artistas y la letra son datos de prueba para la galería pública.*
 
 <h2 id="como-funciona-por-dentro" align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./docs/media/titulos/como-funciona-por-dentro.png"><img src="./docs/media/titulos/como-funciona-por-dentro.gif" alt="Cómo funciona por dentro" width="379" height="44"></picture></h2>
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./docs/media/transicion.png"><img src="./docs/media/transicion.gif" width="638" alt="Demostración del cambio de pista, la aparición de la portada y el fundido de la paleta mientras se mueven las olas"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./docs/media/transicion.png"><img src="./docs/media/transicion.gif" width="320" alt="Secuencia capturada en la ESP32. Cambian la portada y los tonos de los controles mientras las olas se siguen moviendo"></picture></p>
 
-La demostración muestra cuándo entra la portada nueva y cómo el firmware mezcla los colores durante unos 1,25 segundos. El movimiento de las olas sigue su propio ritmo mientras cambian los tonos.
+El GIF reúne fotogramas capturados de la segunda ESP32 durante una transición con portadas de prueba. El firmware mezcla los tonos durante unos 1,25 segundos y conserva el movimiento de las olas.
 
 ```mermaid
 flowchart LR
@@ -58,7 +58,7 @@ El firmware separa la tarea de red de la interfaz. Primero actualiza los datos d
 | `spotify_esp32/LGFX_ESP32_3248S035C.h` | Configuración de pantalla, táctil y retroiluminación. |
 | `spotify_esp32/get_refresh_token.py` | Autorización OAuth inicial desde el computador. |
 | `spotify_esp32/secrets.example.h` | Plantilla para la configuración local. |
-| `docs/generar_vistas.py` | Generador de las tres vistas y la animación con datos ficticios. |
+| `docs/generar_vistas.py` | Generador de una simulación del diseño con datos ficticios. |
 
 <h2 id="placa-y-conexiones" align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./docs/media/titulos/placa-y-conexiones.png"><img src="./docs/media/titulos/placa-y-conexiones.gif" alt="Placa y conexiones" width="271" height="44"></picture></h2>
 
@@ -86,6 +86,6 @@ El perfil configura la TFT por SPI con SCLK 14, MOSI 13, MISO 12, CS 15 y DC 2. 
 - **Spotify en espera.** Si Spotify devuelve un 429, la placa muestra el tiempo restante y espera el plazo indicado antes de volver a consultar. [Cuotas y límites de Spotify](https://developer.spotify.com/personal/documentation/web-api/concepts/rate-limits-personal)
 - **Disponibilidad de letras y biografías.** Depende de que la pista o el artista estén disponibles en [LRCLIB](https://lrclib.net/docs) y [Last.fm](https://www.last.fm/api).
 - **Configuración privada.** Usa tus propias credenciales y mantén local tanto `secrets.h` como los binarios que compiles con él.
-- **Regenerar la galería.** Instala Pillow con `python -m pip install pillow` y ejecuta `python docs/generar_vistas.py` desde la raíz.
+- **Simular la interfaz sin la placa.** Instala Pillow con `python -m pip install pillow` y ejecuta `python docs/generar_vistas.py` desde la raíz. Las vistas simuladas se guardan en `docs/simulacion/`.
 
 Proyecto personal de **Juan Diego**. El sticker de Dot pertenece a sus proyectos de electrónica y software. [Perfil en GitHub](https://github.com/ususa)
